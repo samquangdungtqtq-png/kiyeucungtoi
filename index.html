@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Thiệp mời kỉ yếu - MAX</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Pacifico&display=swap" rel="stylesheet">
+
+<style>
+*{box-sizing:border-box}
+body{
+    margin:0;
+    font-family:'Poppins',sans-serif;
+    background:linear-gradient(135deg,#667eea,#764ba2);
+    overflow-x:hidden;
+}
+
+.container{
+    max-width:1100px;
+    margin:auto;
+    padding:20px;
+}
+
+/* Glow animation */
+@keyframes glow{
+    0%{text-shadow:0 0 5px #fff}
+    50%{text-shadow:0 0 20px #6C63FF}
+    100%{text-shadow:0 0 5px #fff}
+}
+
+.card{
+    background:rgba(255,255,255,0.95);
+    padding:25px 30px;
+    border-radius:20px;
+    text-align:center;
+    box-shadow:0 20px 50px rgba(0,0,0,0.4);
+    backdrop-filter:blur(10px);
+    animation:fadeIn 1s ease;
+}
+
+h1{
+    color:#5a4fcf;
+    margin:0;
+    animation:glow 2s infinite;
+}
+
+h2{
+    color:#777;
+    margin:5px 0 10px;
+}
+
+p{
+    margin:6px 0;
+    color:#444;
+}
+
+.highlight{color:#5a4fcf;font-weight:600}
+
+.inviter{
+    margin-top:8px;
+    font-family:'Pacifico',cursive;
+    font-size:20px;
+    color:#ff4d6d;
+}
+
+.btn{
+    display:inline-block;
+    margin-top:12px;
+    padding:10px 25px;
+    background:linear-gradient(45deg,#5a4fcf,#ff4d6d);
+    color:#fff;
+    border-radius:30px;
+    text-decoration:none;
+    transition:.3s;
+}
+
+.btn:hover{
+    transform:scale(1.1);
+    box-shadow:0 10px 25px rgba(0,0,0,0.4);
+}
+
+/* Gallery */
+.gallery{
+    margin-top:25px;
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:15px;
+}
+
+.gallery img{
+    width:100%;
+    height:200px;
+    object-fit:cover;
+    border-radius:15px;
+    cursor:pointer;
+    transition:0.4s;
+}
+
+.gallery img:hover{
+    transform:scale(1.07) rotate(1deg);
+    box-shadow:0 15px 30px rgba(0,0,0,0.4);
+}
+
+/* Lightbox */
+.lightbox{
+    position:fixed;
+    top:0;left:0;
+    width:100%;height:100%;
+    background:rgba(0,0,0,0.8);
+    display:none;
+    justify-content:center;
+    align-items:center;
+}
+
+.lightbox img{
+    max-width:90%;
+    max-height:80%;
+    border-radius:15px;
+}
+
+/* Floating hearts */
+.heart{
+    position:fixed;
+    bottom:-20px;
+    color:#ff4d6d;
+    animation:floatUp 6s linear infinite;
+}
+
+@keyframes floatUp{
+    0%{transform:translateY(0);opacity:1}
+    100%{transform:translateY(-100vh);opacity:0}
+}
+
+@keyframes fadeIn{
+    from{opacity:0;transform:translateY(20px)}
+    to{opacity:1;transform:translateY(0)}
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="card">
+        <h1>🎓 THIỆP MỜI</h1>
+        <h2>Chụp ảnh kỉ yếu</h2>
+
+        <p>
+            Trân trọng mời bạn tham gia buổi <span class="highlight">chụp ảnh kỉ yếu</span>
+            để cùng lưu giữ thanh xuân rực rỡ nhất.
+        </p>
+
+        <p>⏰ <span class="highlight">7h30 - 29/04/2026</span></p>
+        <p>📍 <span class="highlight">TRƯỜNG PTDTNT ATK SƠN DƯƠNG</span></p>
+
+        <p>Sự có mặt của các bạn sẽ là mảnh ghép không thể thiếu để thanh xuân của chúng ta trọn vẹn hơn. ❤️</p>
+        <p>Thanh xuân chỉ đẹp khi có đủ chúng ta – mong bạn sẽ có mặt để cùng lưu giữ khoảnh khắc này. ❤️</p>
+		
+
+        <p class="inviter">Sầm Quang Dũng</p>
+
+        <a href="#" class="btn">Tham gia ngay</a>
+    </div>
+
+    <div class="gallery">
+        <img src="kiyeu1.jpg" onclick="openImg(this.src)">
+        <img src="kiyeu3.jpg" onclick="openImg(this.src)">
+        <img src="kiyeu3.png" onclick="openImg(this.src)">
+        <img src="kiyeu4.jpg" onclick="openImg(this.src)">
+    </div>
+
+</div>
+
+<div class="lightbox" id="lightbox" onclick="this.style.display='none'">
+    <img id="lightImg">
+</div>
+
+<script>
+function openImg(src){
+    document.getElementById('lightbox').style.display='flex';
+    document.getElementById('lightImg').src = src;
+}
+
+// tạo tim bay
+setInterval(()=>{
+    const heart = document.createElement('div');
+    heart.className='heart';
+    heart.innerHTML='❤';
+    heart.style.left=Math.random()*100+'vw';
+    heart.style.fontSize=(Math.random()*20+10)+'px';
+    document.body.appendChild(heart);
+
+    setTimeout(()=>heart.remove(),6000);
+},500);
+</script>
+
+</body>
+</html>
